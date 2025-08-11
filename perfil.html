@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NerdFlix - Perfil do Usuário</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif; /* Usando Arial conforme seu código original para esta página */
+            background-image: url(Imagens/fundoperfil.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed; /* Fixa a imagem de fundo durante a rolagem */
+            margin: 0;
+            display: flex; /* Para usar flexbox e empurrar o footer para baixo */
+            flex-direction: column; /* Organiza o conteúdo em coluna */
+            min-height: 100vh; /* Garante que o corpo ocupe 100% da altura da viewport */
+            overflow-y: hidden; /* IMPEDE A ROLAGEM VERTICAL */
+            /* Se quiser impedir a rolagem horizontal também: */
+            /* overflow-x: hidden; */
+        }
+        
+        /* --- Estilos do CABEÇALHO (Navbar) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color:transparent; /* Fundo transparente para o navbar */
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: 400;
+            display: flex;
+            align-items: center;    
+            gap: 5px;
+            color: #faf9f9; /* Cor do texto "NerdFlix" no logo */
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+        
+        .NerdFlixicon{
+            width: 50px; /* Ajuste o tamanho do ícone do logo */
+            height: auto;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px; /* Espaço entre os itens de navegação */
+        }
+        
+        .nav-item { /* Novo estilo para cada item de navegação (ícone + texto) */
+            display: flex;
+            flex-direction: column; /* Ícone acima do texto */
+            align-items: center;
+            text-decoration: none; /* Remove sublinhado padrão do link */
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            color: #e50914; /* Mudar cor no hover */
+        }
+        
+        .nav-item img {
+            width: 35px; /* Tamanho dos ícones de navegação */
+            height: 35px;
+            margin-bottom: 5px; /* Espaço entre o ícone e o texto */
+            transition: filter 0.3s ease;
+        }
+        
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2); /* Deixa os ícones vermelhos no hover */
+        }
+        
+        .nav-item span { /* Estilo para o texto do link */
+            font-size: 0.8em;
+            text-align: center;
+            font-family: Arial, sans-serif; /* Manteve Arial conforme seu código */
+        }
+        /* --- Fim dos Estilos do CABEÇALHO (Navbar) --- */
+        
+        .profile-wrapper { /* Novo container para centralizar as caixas de perfil */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 120px); /* Ajuste a altura para centralizar verticalmente, considerando o navbar e o footer */
+            gap: 30px; /* Espaço entre as caixas de perfil */
+            padding: 20px; /* Adiciona um pouco de padding para telas menores */
+            flex-wrap: wrap; /* Permite que as caixas quebrem para a linha de baixo em telas pequenas */
+            flex-grow: 1; /* Permite que o wrapper ocupe o espaço disponível */
+        }
+
+        .profile-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            box-sizing: border-box;
+            transition: transform 0.3s ease, opacity 0.5s ease; /* Adiciona transição de opacidade */
+            position: relative; /* Necessário para posicionar o formulário ou overlay */
+            overflow: hidden; /* Garante que o formulário não transborde inicialmente */
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px); /* Efeito de "levantar" no hover */
+        }
+        
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%; /* Faz a imagem ficar circular */
+            object-fit: cover; /* imagem preencher o espaço sem distorcer */
+            margin-bottom: 20px;
+            border: 3px solid #007bff; /*borda do circulo*/
+        }
+        
+        .profile-info .profile-name {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .profile-info .profile-email {
+            margin: 0;
+            color: #666;
+            font-size: 16px;
+        }
+        .profile-info .profile-tel {
+            margin: 0;
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Estilos para os botões da caixa de perfil */
+        .profile-actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px; /* Espaço entre os botões */
+        }
+
+        .profile-actions button {
+            padding: 10px 15px; /* Ajustei o padding para caber dois botões */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em; /* Ajustei o tamanho da fonte */
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            flex-grow: 1; /* Faz os botões ocuparem espaço igualmente */
+        }
+
+        .profile-actions .btn-edit {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .profile-actions .btn-edit:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        
+        .profile-actions .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .profile-actions .btn-delete:hover {
+            background-color: #c82333;
+            transform: scale(1.05);
+        }
+
+        /* Estilos para o botão Adicionar Perfil */
+        .add-profile-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.8); /* Fundo um pouco transparente */
+            border: 2px dashed #ccc; /* Borda tracejada */
+            color: #666;
+            cursor: pointer;
+            text-decoration: none; /* Se for um link */
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .add-profile-card:hover {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-color: #007bff;
+        }
+
+        .add-profile-card .add-icon {
+            font-size: 60px; /* Tamanho do sinal de mais */
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .add-profile-card .add-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* --- Estilos para o Formulário de Edição (Overlay) --- */
+        .edit-form-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.98); /* Fundo branco quase opaco */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0; /* Começa invisível */
+            transform: translateY(100%); /* Começa fora da tela, vindo de baixo */
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+            pointer-events: none; /* Permite cliques através dele quando invisível */
+        }
+
+        .edit-form-overlay.active {
+            opacity: 1; /* Torna visível */
+            transform: translateY(0); /* Desliza para a posição */
+            pointer-events: auto; /* Permite interagir com o formulário */
+        }
+
+        .edit-form-overlay h3 {
+            margin-top: 0;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .edit-form-overlay label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            text-align: left;
+            width: 90%; /* Para alinhar com o input */
+            max-width: 250px; /* Limita a largura dos labels */
+        }
+
+        .edit-form-overlay input[type="text"],
+        .edit-form-overlay input[type="email"] {
+            width: 90%;
+            max-width: 250px; /* Limita a largura dos inputs */
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .edit-form-overlay .form-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .edit-form-overlay .form-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .edit-form-overlay .form-buttons .btn-save {
+            background-color: #28a745;
+            color: white;
+        }
+        .edit-form-overlay .form-buttons .btn-save:hover {
+            background-color: #218838;
+        }
+
+        .edit-form-overlay .form-buttons .btn-cancel {
+            background-color: #6c757d;
+            color: white;
+        }
+        .edit-form-overlay .form-buttons .btn-cancel:hover {
+            background-color: #5a6268;
+        }
+        
+        /* --- Estilos do RODAPÉ --- */
+        footer {
+            background-color:transparent;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto; /* Empurra o footer para a parte inferior */
+            width: 100%;
+        }
+        
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* Aumentei o espaçamento entre as imagens */
+            margin-top: 15px;
+        }
+        
+        .footer-icons img {
+            width: 40px; /* Reduzi o tamanho das imagens */
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+        
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+        /* --- Fim dos Estilos do RODAPÉ --- */
+
+        /* --- Estilos Responsivos --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 10px;
+            }
+            .profile-wrapper {
+                flex-direction: column; /* Caixas de perfil empilhadas em telas pequenas */
+                gap: 20px;
+                padding: 10px;
+            }
+            .profile-card, .add-profile-card {
+                max-width: 90%; /* Ajuste a largura para ocupar mais espaço em telas pequenas */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+                </a>
+                NerdFlix 
+            </div>
+            
+            <div class="nav-links">
+                <a href="pag2.html" class="nav-item">
+                    <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                    <span>Filmes</span>
+                </a>
+                <a href="curiosidades.html" class="nav-item">
+                    <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                    <span>Curiosidades</span>
+                </a>
+                <a href="assistirdepois.html" class="nav-item">
+                    <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                    <span>Assistir Depois</span>
+                </a>
+                <a href="perfil.html" class="nav-item">
+                    <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                    <span>Perfil</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-wrapper" id="profileWrapper">
+        <div class="profile-card" id="profileCard1">
+            <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Foto de Perfil" class="profile-image">
+            <div class="profile-info">
+                <h2 class="profile-name">Anna</h2>
+                <p class="profile-email">Anna@gmail.com</p>
+                <p class="profile-tel">(11) 95638-8722</p>
+            </div>
+            <div class="profile-actions">
+                <button class="btn-edit" onclick="abrirFormularioEdicao('profileCard1')">Alterar</button>
+                <button class="btn-delete" onclick="excluirPerfil('profileCard1')">Excluir</button>
+            </div>
+
+            <div class="edit-form-overlay" id="editFormOverlay1">
+                <h3>Alterar Dados do Perfil</h3>
+                <label for="editName1">Nome:</label>
+                <input type="text" id="editName1" placeholder="Novo nome">
+                
+                <label for="editEmail1">E-mail:</label>
+                <input type="email" id="editEmail1" placeholder="Novo e-mail">
+                
+                <label for="editTel1">Telefone:</label>
+                <input type="text" id="editTel1" placeholder="Novo telefone">
+                
+                <div class="form-buttons">
+                    <button class="btn-save" onclick="salvarInformacoes('profileCard1')">Salvar</button>
+                    <button class="btn-cancel" onclick="fecharFormularioEdicao('profileCard1')">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-card add-profile-card" onclick="adicionarPerfil()">
+            <span class="add-icon">+</span>
+            <span class="add-text">Adicionar Perfil</span>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        let profileCount = 1; // Inicializa com 1, pois já temos profileCard1 no HTML
+
+        function excluirPerfil(cardId) {
+            if (confirm("Tem certeza que deseja excluir esta conta? Esta ação é irreversível.")) {
+                const profileCard = document.getElementById(cardId);
+                if (profileCard) {
+                    profileCard.style.opacity = '0'; // Efeito de fade-out
+                    profileCard.style.transform = 'scale(0.8)'; // Efeito de encolhimento
+                    setTimeout(() => {
+                        profileCard.remove();
+                    }, 500); // Remove depois da transição (0.5s)
+                }
+            }
+        }
+
+        function adicionarPerfil() {
+            profileCount++; // Incrementa o contador para o novo perfil
+            const newCardId = 'profileCard' + profileCount;
+            const newOverlayId = 'editFormOverlay' + profileCount;
+            const profileWrapper = document.getElementById('profileWrapper');
+
+            // Cria a nova div de profile-card
+            const newProfileCard = document.createElement('div');
+            newProfileCard.className = 'profile-card';
+            newProfileCard.id = newCardId;
+            newProfileCard.style.opacity = '0'; // Começa invisível para a animação
+            newProfileCard.style.transform = 'scale(0.8)'; // Começa encolhido para a animação
+
+            newProfileCard.innerHTML = `
+                <img src="Imagens/perfil.jpg" alt="Foto de Perfil" class="profile-image">
+                <div class="profile-info">
+                    <h2 class="profile-name">Novo Usuário ${profileCount}</h2>
+                    <p class="profile-email">novo.usuario${profileCount}@email.com</p>
+                    <p class="profile-tel">(00) 00000-0000</p>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-edit" onclick="abrirFormularioEdicao('${newCardId}')">Alterar</button>
+                    <button class="btn-delete" onclick="excluirPerfil('${newCardId}')">Excluir</button>
+                </div>
+
+                <div class="edit-form-overlay" id="${newOverlayId}">
+                    <h3>Alterar Dados do Perfil</h3>
+                    <label for="editName${profileCount}">Nome:</label>
+                    <input type="text" id="editName${profileCount}" placeholder="Novo nome">
+                    
+                    <label for="editEmail${profileCount}">E-mail:</label>
+                    <input type="email" id="editEmail${profileCount}" placeholder="Novo e-mail">
+                    
+                    <label for="editTel${profileCount}">Telefone:</label>
+                    <input type="text" id="editTel${profileCount}" placeholder="Novo telefone">
+                    
+                    <div class="form-buttons">
+                        <button class="btn-save" onclick="salvarInformacoes('${newCardId}')">Salvar</button>
+                        <button class="btn-cancel" onclick="fecharFormularioEdicao('${newCardId}')">Cancelar</button>
+                    </div>
+                </div>
+            `;
+
+            // Encontra a caixinha "Adicionar Perfil" para inserir antes dela
+            const addProfileCard = document.querySelector('.add-profile-card');
+            profileWrapper.insertBefore(newProfileCard, addProfileCard);
+
+            // Anima a entrada do novo perfil
+            setTimeout(() => {
+                newProfileCard.style.opacity = '1';
+                newProfileCard.style.transform = 'scale(1)';
+            }, 50); // Pequeno atraso para garantir que a transição seja aplicada
+        }
+
+        function abrirFormularioEdicao(cardId) {
+            const profileCard = document.getElementById(cardId);
+            // O ID do overlay agora é 'editFormOverlay' + o número do card
+            const overlayId = 'editFormOverlay' + cardId.replace('profileCard', '');
+            const formOverlay = document.getElementById(overlayId);
+
+            if (profileCard && formOverlay) {
+                // Preencher o formulário com os dados atuais
+                const currentName = profileCard.querySelector('.profile-name').innerText;
+                const currentEmail = profileCard.querySelector('.profile-email').innerText;
+                const currentTel = profileCard.querySelector('.profile-tel').innerText;
+
+                // Referenciar inputs pelo ID completo para evitar conflitos
+                formOverlay.querySelector(`#editName${cardId.replace('profileCard', '')}`).value = currentName;
+                formOverlay.querySelector(`#editEmail${cardId.replace('profileCard', '')}`).value = currentEmail;
+                formOverlay.querySelector(`#editTel${cardId.replace('profileCard', '')}`).value = currentTel;
+
+                formOverlay.classList.add('active'); // Torna o overlay visível
+                profileCard.style.overflow = 'visible'; // Permite que o overlay apareça sobre a caixa
+            }
+        }
+
+        function fecharFormularioEdicao(cardId) {
+            const overlayId = 'editFormOverlay' + cardId.replace('profileCard', '');
+            const formOverlay = document.getElementById(overlayId);
+            const profileCard = document.getElementById(cardId);
+
+            if (formOverlay) {
+                formOverlay.classList.remove('active'); // Oculta o overlay
+                // Opcional: Reverter o overflow para hidden após a transição
+                setTimeout(() => {
+                    if (profileCard) profileCard.style.overflow = 'hidden';
+                }, 400); // Tempo da transição
+            }
+        }
+
+        function salvarInformacoes(cardId) {
+            const profileCard = document.getElementById(cardId);
+            const overlayId = 'editFormOverlay' + cardId.replace('profileCard', '');
+            const formOverlay = document.getElementById(overlayId);
+
+            if (profileCard && formOverlay) {
+                // Pegar os novos valores dos inputs usando os IDs completos
+                const newName = formOverlay.querySelector(`#editName${cardId.replace('profileCard', '')}`).value;
+                const newEmail = formOverlay.querySelector(`#editEmail${cardId.replace('profileCard', '')}`).value;
+                const newTel = formOverlay.querySelector(`#editTel${cardId.replace('profileCard', '')}`).value;
+
+                // Atualizar as informações no perfil
+                profileCard.querySelector('.profile-name').innerText = newName;
+                profileCard.querySelector('.profile-email').innerText = newEmail;
+                profileCard.querySelector('.profile-tel').innerText = newTel;
+
+                fecharFormularioEdicao(cardId); // Fecha o formulário após salvar
+            }
+        }
+    </script>
+</body>
+</html>

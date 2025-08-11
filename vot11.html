@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>NerdFlix - Séries de Ação/Crime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        html, body {
+            overflow-x: hidden; /* Impede o scroll horizontal */
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            padding: 0;
+            min-height: 100vh;
+            background-image: url(Imagens/fundoazul.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Estilos do CABEÇALHO (Navbar) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color: transparent;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 400;
+            display: flex;
+            align-items: center;      
+            gap: 5px;
+            color: #faf9f9; 
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+
+        .NerdFlixicon{
+            width: 50px;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-item { 
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            text-decoration: none; 
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #e50914; 
+        }
+
+        .nav-item img {
+            width: 35px;
+            height: 35px;
+            margin-bottom: 5px;
+            transition: filter 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2); 
+        }
+
+        .nav-item span {
+            font-size: 0.8em;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* --- Fim dos Estilos do CABEÇALHO (Navbar) --- */
+
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            flex-grow: 1; 
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .botoes-temas {
+            display: flex;
+            justify-content: center;
+            gap: 60px; 
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo base para todos os botões */
+        button {
+            padding: 16px; 
+            border: none;
+            border-radius: 12px;
+            background-color: #2c2c2c; 
+            color: white;
+            font-size: 18px; 
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif; 
+        }
+
+        /* Estilo para os botões de tema (Mensagem, Cenografia, etc.) */
+        .botoes-temas button {
+            background-color: #2c2c2c; 
+            color: white;
+        }
+
+        /* Estilo para o botão de tema ativo */
+        .botoes-temas button.ativo {
+            background-color: #00df65; 
+            color: #000; 
+            transform: translateY(-5px) scale(1.05); 
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            border: 2px solid #00df65; 
+        }
+
+        .botoes-temas button:hover {
+            background-color: #3e5a8e; 
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .votacao-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; 
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 600px; 
+        }
+
+        .opcoes, .resultado {
+            margin-top: 15px; 
+            display: none;
+            text-align: center;
+            width: 100%; 
+        }
+
+        .opcao {
+            padding: 10px 20px; 
+            border: 1px solid #555; 
+            border-radius: 12px; 
+            cursor: pointer;
+            margin: 8px auto; 
+            background-color: #333; 
+            color: #fff; 
+            width: fit-content;
+            transition: background-color 0.2s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .opcao:hover {
+            background-color: #555; 
+        }
+
+        .selecionado {
+            background-color: #00df65 !important; 
+            color: #000 !important; 
+        }
+
+        .mostrar {
+            display: block;
+        }
+
+        #resultado {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 25px; 
+        }
+
+        .acoes {
+            margin-top: 30px; 
+            display: flex;
+            gap: 20px; 
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .acoes button {
+            padding: 14px 24px; 
+            border: 2px solid #555; 
+            border-radius: 8px; 
+            background-color: #444; 
+            color: #eee; 
+            font-size: 16px; 
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif; 
+        }
+
+        .acoes button:hover {
+            background-color: #666; 
+            border-color: #777; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Estilos dos quadros de filmes */
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .image-box {
+            position: relative;
+            width: 220px; 
+            height: 380px; 
+            overflow: visible;
+            cursor: pointer;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); 
+        }
+
+        .image-box:hover img {
+            transform: scale(1.08); 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6); 
+        }
+
+        .text-panel {
+            position: absolute;
+            top: 0;
+            left: 105%; 
+            margin-left: 15px;
+            width: 320px; 
+            height: auto; 
+            background-color: #2c2c2c; 
+            color: #ffffff;
+            padding: 20px; 
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); 
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, left 0.3s ease; 
+            z-index: 10;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .image-box:hover .text-panel {
+            opacity: 1;
+            pointer-events: auto;
+            left: 100%; 
+        }
+
+        .text-panel h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .text-panel p {
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .avaliacao-estrelas {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px; 
+        }
+
+        .estrela {
+            font-size: 24px; 
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin: 0 3px; 
+        }
+
+        .estrela:hover,
+        .estrela.hover,
+        .estrela.selecionada {
+            color: gold;
+        }
+
+        /* --- Estilos do FOOTER --- */
+        footer {
+            background-color: transparent;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px; 
+            width: 100vw;
+            box-sizing: border-box;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            margin-top: 15px;
+        }
+
+        .footer-icons img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+        /* --- Fim dos Estilos do FOOTER --- */
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                margin-top: 10px;
+                gap: 15px; 
+            }
+
+            .logo {
+                margin: 0;
+                font-size: 1.5em;
+            }
+            .NerdFlixicon {
+                width: 40px;
+                height: auto;
+            }
+
+            .nav-item img {
+                width: 30px; 
+                height: 30px;
+            }
+
+            .container {
+                gap: 20px;
+            }
+
+            .image-box {
+                width: 180px;
+                height: 300px;
+            }
+
+            .text-panel {
+                left: 0;
+                top: 105%;
+                margin-left: 0;
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                padding: 15px;
+            }
+            .image-box:hover .text-panel {
+                left: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+            </a>
+            NerdFlix 
+        </div>
+        
+        <div class="nav-links">
+            <a href="pag2.html" class="nav-item">
+                <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                <span>Filmes</span>
+            </a>
+            <a href="curiosidades.html" class="nav-item">
+                <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                <span>Curiosidades</span>
+            </a>
+            <a href="assistirdepois.html" class="nav-item">
+                <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                <span>Assistir Depois</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                <span>Perfil</span>
+            </a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="image-box">
+            <img src="Imagens/kai.webp" alt="Cobra Kai">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Cobra Kai é uma série que continua a história da clássica franquia Karatê Kid, décadas após os eventos do torneio de 1984. Agora adultos, Johnny Lawrence e Daniel LaRusso se reencontram em lados opostos ao reabrirem dojos rivais. Enquanto antigos conflitos ressurgem, uma nova geração de jovens lutadores entra em cena, trazendo desafios, rivalidades e lições sobre honra, redenção e crescimento pessoal.
+                </p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/irmandade.jpg" alt="Irmandade">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Irmandade é uma série brasileira da Netflix ambientada nos anos 1990, em São Paulo. A trama acompanha Cristina, uma jovem advogada honesta que descobre que seu irmão desaparecido, Edson, é o líder de uma facção criminosa chamada Irmandade dentro da prisão. Forçada a se infiltrar no grupo a pedido da polícia, Cristina se vê dividida entre seus princípios e a lealdade ao irmão, mergulhando em um perigoso jogo de poder, corrupção e justiça.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/lacasa.jpg" alt="La Casa de Papel">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>La Casa de Papel é uma série espanhola que acompanha um grupo de criminosos liderados pelo enigmático "Professor", que elabora um plano ousado para realizar o maior assalto da história: invadir a Casa da Moeda da Espanha e imprimir bilhões de euros. Com nomes de cidades como codinomes, os assaltantes enfrentam desafios emocionais, conflitos internos e a pressão policial, enquanto tentam seguir o plano perfeito em meio a reviravoltas eletrizantes.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/blind.jpg" alt="Blindspot">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Jane Doe (Jaimie Alexander), uma mulher amnésica encontrada nua na Times Square, com o corpo coberto por tatuagens enigmáticas. Cada tatuagem revela pistas para crimes em potencial, levando o FBI a formar uma equipe especial para decifrá-las. À medida que investigam, descobrem uma conspiração complexa envolvendo segredos do passado de Jane e ameaças à segurança nacional.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/hanna.webp" alt="Hanna">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Criada em completo isolamento pelo pai, um ex-agente da CIA, Hanna (Saoirse Ronan) é uma adolescente treinada para ser a assassina perfeita. Com habilidades de combate e inteligência excepcionais, ela é enviada em uma missão pelo mundo, mas seu caminho desencadeia eventos perigosos. À medida que tenta descobrir sua verdadeira identidade, Hanna passa a ser perseguida por agentes do governo liderados pela implacável Marissa Wiegler (Cate Blanchett), uma mulher com segredos do passado. Em uma jornada cheia de ação, suspense e autodescoberta, Hanna enfrenta o conflito entre sua criação brutal e o desejo de viver como uma adolescente comum.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+    </div>
+
+    <main>
+        <h2>Sistema de Votação</h2>
+
+        <div class="botoes-temas">
+            <button onclick="mostrarOpcoes(1, this)">Enredo</button>
+            <button onclick="mostrarOpcoes(2, this)">Atuação</button>
+            <button onclick="mostrarOpcoes(3, this)">Fotografia</button>
+            <button onclick="mostrarOpcoes(4, this)">Entretenimento</button>
+        </div>
+
+        <div class="votacao-container">
+            <div class="opcoes" id="opcoes1">
+                <div class="opcao" onclick="votar(1, 'Cobra Kai', this)">Cobra Kai</div>
+                <div class="opcao" onclick="votar(1, 'Irmandade', this)">Irmandade</div>
+                <div class="opcao" onclick="votar(1, 'La Casa de Papel', this)">La Casa de Papel</div>
+                <div class="opcao" onclick="votar(1, 'Blindspot', this)">Blindspot</div>
+                <div class="opcao" onclick="votar(1, 'Hanna', this)">Hanna</div>
+            </div>
+
+            <div class="opcoes" id="opcoes2">
+                <div class="opcao" onclick="votar(2, 'Cobra Kai', this)">Cobra Kai</div>
+                <div class="opcao" onclick="votar(2, 'Irmandade', this)">Irmandade</div>
+                <div class="opcao" onclick="votar(2, 'La Casa de Papel', this)">La Casa de Papel</div>
+                <div class="opcao" onclick="votar(2, 'Blindspot', this)">Blindspot</div>
+                <div class="opcao" onclick="votar(2, 'Hanna', this)">Hanna</div>
+            </div>
+
+            <div class="opcoes" id="opcoes3">
+                <div class="opcao" onclick="votar(3, 'Cobra Kai', this)">Cobra Kai</div>
+                <div class="opcao" onclick="votar(3, 'Irmandade', this)">Irmandade</div>
+                <div class="opcao" onclick="votar(3, 'La Casa de Papel', this)">La Casa de Papel</div>
+                <div class="opcao" onclick="votar(3, 'Blindspot', this)">Blindspot</div>
+                <div class="opcao" onclick="votar(3, 'Hanna', this)">Hanna</div>
+            </div>
+
+            <div class="opcoes" id="opcoes4">
+                <div class="opcao" onclick="votar(4, 'Cobra Kai', this)">Cobra Kai</div>
+                <div class="opcao" onclick="votar(4, 'Irmandade', this)">Irmandade</div>
+                <div class="opcao" onclick="votar(4, 'La Casa de Papel', this)">La Casa de Papel</div>
+                <div class="opcao" onclick="votar(4, 'Blindspot', this)">Blindspot</div>
+                <div class="opcao" onclick="votar(4, 'Hanna', this)">Hanna</div>
+            </div>
+        </div>
+
+        <div class="acoes">
+            <button onclick="mostrarResultado()">Mostrar Opção Mais Votada</button>
+            <button onclick="voltarInicio()">Voltar à Tela Inicial</button>
+            <button onclick="refazerVotacao()">Refazer Votação</button>
+        </div>
+        
+        <div class="resultado" id="resultado"></div>
+    </main>
+    
+    <script>
+        let votos = {};
+        let votadoPorTema = {};
+
+        function mostrarOpcoes(n, elementoBotao) {
+            document.querySelectorAll('.botoes-temas button').forEach(btn => btn.classList.remove('ativo'));
+            if (elementoBotao) { 
+                elementoBotao.classList.add('ativo');
+            }
+
+            document.querySelectorAll('.opcoes').forEach(div => div.classList.remove('mostrar'));
+            document.getElementById(`opcoes${n}`).classList.add('mostrar');
+        }
+
+        function votar(tema, opcao, elemento) {
+            if (votadoPorTema[tema]) {
+                alert("Você já votou neste tema!");
+                return;
+            }
+
+            votos[opcao] = (votos[opcao] || 0) + 1;
+            votadoPorTema[tema] = true;
+
+            const div = document.getElementById(`opcoes${tema}`);
+            div.querySelectorAll('.opcao').forEach(el => el.classList.remove('selecionado'));
+            elemento.classList.add('selecionado');
+        }
+
+        function mostrarResultado() {
+            let maxVotos = 0;
+            let opcoesMax = [];
+
+            for (let [opcao, count] of Object.entries(votos)) {
+                if (count > maxVotos) {
+                    maxVotos = count;
+                    opcoesMax = [opcao];
+                } else if (count === maxVotos) {
+                    opcoesMax.push(opcao);
+                }
+            }
+
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (opcoesMax.length === 0) {
+                resultadoDiv.innerText = 'Nenhuma votação registrada ainda.';
+            } else if (opcoesMax.length === 1) {
+                resultadoDiv.innerText = `Opção mais votada: ${opcoesMax[0]} com ${maxVotos} voto(s)`;
+            } else {
+                resultadoDiv.innerText = `Empate entre: ${opcoesMax.join(', ')} com ${maxVotos} voto(s) cada`;
+            }
+
+            resultadoDiv.classList.add('mostrar');
+        }
+
+        function voltarInicio() {
+            window.location.href = 'pag2.html'; 
+        }
+
+        function refazerVotacao() {
+            votos = {};
+            votadoPorTema = {};
+
+            document.querySelectorAll('.opcao').forEach(el => el.classList.remove('selecionado'));
+            document.querySelectorAll('.opcoes').forEach(div => div.classList.remove('mostrar'));
+            document.getElementById('resultado').classList.remove('mostrar');
+            document.getElementById('resultado').innerText = '';
+            document.querySelectorAll('.botoes-temas button').forEach(btn => btn.classList.remove('ativo'));
+        }
+    </script>
+    <script>
+        document.querySelectorAll('.avaliacao-estrelas').forEach(container => {
+            const estrelas = container.querySelectorAll('.estrela');
+        
+            estrelas.forEach(estrela => {
+                estrela.addEventListener('click', () => {
+                    const valor = parseInt(estrela.getAttribute('data-valor'));
+                    container.setAttribute('data-avaliacao', valor);
+        
+                    estrelas.forEach((s, i) => {
+                        s.classList.toggle('selecionada', i < valor);
+                    });
+                });
+        
+                estrela.addEventListener('mouseover', () => {
+                    const valor = parseInt(estrela.getAttribute('data-valor'));
+                    estrelas.forEach((s, i) => {
+                        s.classList.toggle('hover', i < valor);
+                    });
+                });
+        
+                estrela.addEventListener('mouseout', () => {
+                    estrelas.forEach(s => s.classList.remove('hover'));
+                });
+            });
+        });
+    </script>
+
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+    
+</body>
+</html>

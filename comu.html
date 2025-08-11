@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação do Site</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilos do BODY (original do arquivo de avaliação) */
+        body {
+            font-family: 'Montserrat', sans-serif; /* Mudei para Montserrat para consistência */
+            background-image: url(Imagens/fundocuri.png); 
+            background-size: cover; /* ALTERADO: Para preencher toda a tela sem deixar espaços vazios, podendo cortar a imagem */
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column; /* Coloca os elementos um abaixo do outro */
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: #333; /* Cor do texto padrão para o conteúdo principal */
+        }
+
+        /* --- Estilos do CABEÇALHO (Navbar) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color: transparent;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            width: 100%; /* Garante que o header ocupe a largura total */
+            box-sizing: border-box; /* Inclui padding na largura total */
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 400;
+            display: flex;
+            align-items: center;      
+            gap: 5px;
+            color: #faf9f9; 
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+
+        .NerdFlixicon {
+            width: 50px; 
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px; 
+        }
+
+        .nav-item { 
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            text-decoration: none; 
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-item:hover {
+            color: #e50914;
+        }
+
+        .nav-item img {
+            width: 35px; 
+            height: 35px;
+            margin-bottom: 5px; 
+            transition: filter 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2); 
+        }
+
+        .nav-item span { 
+            font-size: 0.8em;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* --- Fim dos Estilos do CABEÇALHO (Navbar) --- */
+
+        /* Estilo para centralizar o conteúdo principal e garantir que ele empurre o footer para baixo */
+        .content-wrapper {
+            flex-grow: 1; /* Faz com que ocupe todo o espaço disponível, empurrando o footer */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centraliza o conteúdo horizontalmente */
+            padding: 20px; /* Adicionado padding para o conteúdo principal */
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .main-content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            width: 100%;
+            max-width: 950px;
+            margin-top: 20px; /* Adiciona um pouco de espaço abaixo do cabeçalho */
+        }
+
+        /* --- Estilo para a seção de avaliação com estética de comentário --- */
+        .evaluation-section {
+            background-color: transparent;
+            border: 1px solid rgba(221, 221, 221, 0.5);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 300px;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .evaluation-section:hover {
+            transform: translateY(-2px);
+        }
+
+        .comments-section {
+            padding: 30px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* Ajuste para telas menores: empilha as seções */
+        @media (max-width: 900px) {
+            .main-content-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .evaluation-section,
+            .comments-section {
+                width: 100%;
+                max-width: 600px;
+                padding: 20px;
+                box-shadow: none;
+                background-color: transparent;
+            }
+            .evaluation-section {
+                border: none;
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #fffdfd;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(221, 221, 221, 0.7);
+            border-radius: 4px;
+            box-sizing: border-box;
+            resize: vertical;
+            color: #333;
+        }
+
+        .estrelas {
+            direction: rtl;
+            display: inline-block;
+        }
+
+        .estrelas input[type="radio"] {
+            display: none;
+        }
+
+        .estrelas label {
+            color: #ccc;
+            font-size: 30px;
+            padding: 0 2px;
+            cursor: pointer;
+            transition: color 0.2s ease-in-out;
+            display: inline-block;
+        }
+
+        .estrelas label:hover,
+        .estrelas label:hover ~ label,
+        .estrelas input[type="radio"]:checked ~ label {
+            color: #ffc107;
+        }
+
+        button {
+            background-color: #60db47;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 20px; /* Alterado: Mais arredondado */
+            cursor: pointer;
+            font-size: 16px;
+            width: 50%; /* Alterado: Menos largo, você pode ajustar esse valor */
+            max-width: 200px; /* Adicionado: Para garantir que não fique muito grande em telas maiores */
+            transition: background-color 0.3s ease;
+            margin: 0 auto; /* Centraliza o botão */
+            display: block; /* Garante que o margin: auto funcione */
+        }
+
+        button:hover {
+            background-color: #0ea001;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #eee;
+            margin: 30px 0;
+            display: none;
+        }
+
+        .comment-item {
+            background-color: transparent;
+            border: 1px solid rgba(221, 221, 221, 0.829);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+            color: #ffffff;
+            line-height: 1.5;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .comment-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .comment-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .comment-item .estrelas-display {
+            color: #ffc107;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .comment-item .data-avaliacao {
+            font-size: 12px;
+            color: #b9b9b9;
+            text-align: right;
+            display: block;
+            margin-top: 5px;
+        }
+        /* --- Estilos do FOOTER --- */
+        footer {
+            background-color: transparent;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: auto; /* Empurra o footer para a parte inferior da tela */
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            margin-top: 15px;
+        }
+
+        .footer-icons img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+        /* --- Fim dos Estilos do FOOTER --- */
+
+        /* Responsivo para o conteúdo principal */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                margin-top: 10px;
+                gap: 15px;
+            }
+
+            .logo {
+                margin: 0;
+                font-size: 1.5em;
+            }
+            .NerdFlixicon {
+                width: 40px;
+                height: auto;
+            }
+
+            .nav-item img {
+                width: 30px; 
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+            </a>
+            NerdFlix 
+        </div>
+        
+        <div class="nav-links">
+            <a href="pag2.html" class="nav-item">
+                <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                <span>Filmes</span>
+            </a>
+            <a href="curiosidades.html" class="nav-item">
+                <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                <span>Curiosidades</span>
+            </a>
+            <a href="assistirdepois.html" class="nav-item">
+                <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                <span>Assistir Depois</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                <span>Perfil</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="main-content-wrapper">
+            <div class="evaluation-section">
+                <h1>Avalie seus filmes!</h1>
+                <form id="avaliacaoForm">
+                    <div class="form-group">
+                        <label for="comentario">Seu Comentário:</label>
+                        <textarea id="comentario" rows="5" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Sua Avaliação (estrelas):</label>
+                        <div class="estrelas">
+                            <input type="radio" id="estrela5" name="avaliacao" value="5" required><label for="estrela5">&#9733;</label>
+                            <input type="radio" id="estrela4" name="avaliacao" value="4"><label for="estrela4">&#9733;</label>
+                            <input type="radio" id="estrela3" name="avaliacao" value="3"><label for="estrela3">&#9733;</label>
+                            <input type="radio" id="estrela2" name="avaliacao" value="2"><label for="estrela2">&#9733;</label>
+                            <input type="radio" id="estrela1" name="avaliacao" value="1"><label for="estrela1">&#9733;</label>
+                        </div>
+                    </div>
+                    <button type="submit">Enviar Avaliação</button>
+                </form>
+            </div>
+
+            <div class="comments-section">
+                <div id="avaliacoesContainer">
+                    <div class="comment-item">
+                        <div class="estrelas-display">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>Essa série me prendeu do início ao fim! Atuações incríveis e uma trama cheia de reviravoltas. 
+                            Mal posso esperar pela próxima temporada!</p>
+                        <span class="data-avaliacao">Avaliado em: 01/06/2025 10:30</span>
+                    </div>
+                    <div class="comment-item">
+                        <div class="estrelas-display">&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"Um filme muito bom, com uma história interessante e efeitos visuais impressionantes. 
+                            Senti falta de um pouco mais de desenvolvimento em alguns personagens."</p>
+                        <span class="data-avaliacao">Avaliado em: 28/05/2025 15:45</span>
+                    </div>
+                    <div class="comment-item">
+                        <div class="estrelas-display">&#9733;&#9733;&#9733;</div>
+                        <p>"Achei a premissa interessante, mas o ritmo da série é um pouco lento. 
+                            Os atores são competentes e a fotografia é bonita.</p>
+                        <span class="data-avaliacao">Avaliado em: 20/05/2025 09:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const avaliacaoForm = document.getElementById('avaliacaoForm');
+            const comentarioInput = document.getElementById('comentario');
+            const avaliacoesContainer = document.getElementById('avaliacoesContainer');
+
+            avaliacaoForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const comentario = comentarioInput.value.trim();
+                const avaliacaoEstrelas = document.querySelector('input[name="avaliacao"]:checked');
+
+                if (!comentario || !avaliacaoEstrelas) {
+                    alert('Por favor, preencha o comentário e selecione uma avaliação.');
+                    return;
+                }
+
+                const numEstrelas = avaliacaoEstrelas.value;
+                const dataAvaliacao = new Date().toLocaleDateString('pt-BR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const commentItem = document.createElement('div');
+                commentItem.classList.add('comment-item');
+
+                const estrelasDisplay = document.createElement('div');
+                estrelasDisplay.classList.add('estrelas-display');
+                for (let i = 0; i < numEstrelas; i++) {
+                    estrelasDisplay.innerHTML += '&#9733;';
+                }
+                commentItem.appendChild(estrelasDisplay);
+
+                const pComentario = document.createElement('p');
+                pComentario.textContent = comentario;
+                commentItem.appendChild(pComentario);
+
+                const spanData = document.createElement('span');
+                spanData.classList.add('data-avaliacao');
+                spanData.textContent = `Avaliado em: ${dataAvaliacao}`;
+                commentItem.appendChild(spanData);
+
+                avaliacoesContainer.prepend(commentItem);
+
+                comentarioInput.value = '';
+                if (avaliacaoEstrelas) {
+                    avaliacaoEstrelas.checked = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

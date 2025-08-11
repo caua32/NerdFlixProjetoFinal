@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>NerdFlix - Dê sua Sugestão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        html, body {
+            overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            padding: 0;
+            min-height: 100vh; /* Garante que o corpo ocupe a altura total da viewport */
+            background-image: url(Imagens/fundoform.jpg); /* Imagem de fundo específica para esta página */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff; /* Cor do texto padrão para elementos fora do formulário */
+            display: flex;
+            flex-direction: column; /* Permite que o rodapé fique no final da página */
+        }
+
+        /* --- Estilos do CABEÇALHO (Navbar) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color: transparent; /* Fundo transparente para o cabeçalho */
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3); /* Sombra para destacar o cabeçalho */
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 400;
+            display: flex;
+            align-items: center;      
+            gap: 5px;
+            color: #faf9f9; 
+            font-family: 'Arial Black', Gadget, sans-serif; /* Fonte específica para o texto do logo */
+        }
+
+        .NerdFlixicon{
+            width: 50px;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-item { 
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            text-decoration: none; 
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #e50914; /* Cor ao passar o mouse */
+        }
+
+        .nav-item img {
+            width: 35px;
+            height: 35px;
+            margin-bottom: 5px;
+            transition: filter 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2); /* Efeito de cor na imagem ao passar o mouse */
+        }
+
+        .nav-item span {
+            font-size: 0.8em;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* --- Fim dos Estilos do CABEÇALHO (Navbar) --- */
+
+        .form-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            flex-grow: 1; /* Permite que o wrapper do formulário ocupe o espaço restante */
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.95); /* Leve transparência para se integrar ao fundo */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3); /* Sombra mais pronunciada para o formulário */
+            width: 100%;
+            max-width: 500px;
+            margin-top: 20px; /* Ajuste a margem superior se necessário */
+            box-sizing: border-box; /* Garante que padding e borda não aumentem o tamanho total */
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #555;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Adicionado transição para box-shadow */
+            box-sizing: border-box; /* Garante que padding e borda não aumentem o tamanho total */
+            font-family: 'Montserrat', sans-serif;
+            color: #333; /* Cor do texto dentro do input */
+        }
+
+        input:focus, textarea:focus {
+            border-color: #3498db; /* Cor da borda ao focar */
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3); /* Sombra suave ao focar */
+            outline: none;
+        }
+
+        button {
+            margin-top: 25px; /* Aumentei um pouco a margem superior */
+            width: 100%;
+            padding: 14px;
+            background-color: #e50914; /* Cor vermelha da NerdFlix */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem; /* Levemente maior */
+            font-weight: 700; /* Mais negrito */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease; /* Adicionado transição para transform */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Sombra para o botão */
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        button:hover {
+            background-color: #b20710; /* Tom mais escuro de vermelho ao passar o mouse */
+            transform: translateY(-2px); /* Efeito de "levantar" ao passar o mouse */
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        /* --- Estilos do FOOTER --- */
+        footer {
+            background-color: transparent; /* Fundo transparente para o rodapé */
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: auto; /* Empurra o rodapé para o final da página */
+            width: 100vw;
+            box-sizing: border-box;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            margin-top: 15px;
+        }
+
+        .footer-icons img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+        /* --- Fim dos Estilos do FOOTER --- */
+
+        /* --- Responsivo --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                margin-top: 10px;
+                gap: 15px; 
+            }
+
+            .logo {
+                margin: 0;
+                font-size: 1.5em;
+            }
+            .NerdFlixicon {
+                width: 40px;
+                height: auto;
+            }
+
+            .nav-item img {
+                width: 30px; 
+                height: 30px;
+            }
+
+            .form-container {
+                padding: 20px; /* Reduz padding em telas menores */
+                margin-top: 0; /* Remove margem superior desnecessária em mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+            </a>
+            NerdFlix 
+        </div>
+        
+        <div class="nav-links">
+            <a href="pag2.html" class="nav-item">
+                <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                <span>Filmes</span>
+            </a>
+            <a href="curiosidades.html" class="nav-item">
+                <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                <span>Curiosidades</span>
+            </a>
+            <a href="assistirdepois.html" class="nav-item">
+                <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                <span>Assistir Depois</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                <span>Perfil</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="form-wrapper">
+        <div class="form-container">
+            <h2>Deixe sua sugestão</h2>
+            <form action="#" method="post">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="assunto">Assunto</label>
+                <input type="text" id="assunto" name="assunto" required>
+
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>

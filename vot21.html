@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>NerdFlix - Documentários</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        html, body {
+            overflow-x: hidden; /* Impede o scroll horizontal */
+            margin: 0;
+            font-family: 'Montserrat', sans-serif; /* Fonte principal aplicada */
+            padding: 0;
+            min-height: 100vh;
+            background-image: url(Imagens/fundoazul.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Estilos do CABEÇALHO (Navbar) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color: transparent; /* Mantendo transparência */
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 400;
+            display: flex;
+            align-items: center;      
+            gap: 5px;
+            color: #faf9f9; 
+            font-family: 'Arial Black', Gadget, sans-serif; /* Fonte do logo mantida */
+        }
+
+        .NerdFlixicon{
+            width: 50px;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px; /* Espaçamento original dos links */
+        }
+
+        .nav-item { 
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            text-decoration: none; 
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #e50914; /* Cor de hover do cabeçalho base */
+        }
+
+        .nav-item img {
+            width: 35px;
+            height: 35px;
+            margin-bottom: 5px;
+            transition: filter 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2); /* Efeito de hover dos ícones */
+        }
+
+        .nav-item span {
+            font-size: 0.8em;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* --- Fim dos Estilos do CABEÇALHO (Navbar) --- */
+
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            flex-grow: 1; 
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .botoes-temas {
+            display: flex;
+            justify-content: center;
+            gap: 60px; /* Espaçamento original dos botões de tema */
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo base para todos os botões */
+        button {
+            padding: 16px; 
+            border: none;
+            border-radius: 12px;
+            background-color: #2c2c2c; /* Cor de fundo original dos botões */
+            color: white;
+            font-size: 18px; 
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif; /* Fonte principal aplicada */
+        }
+
+        /* Estilo para os botões de tema (Mensagem, Cenografia, etc.) */
+        .botoes-temas button {
+            background-color: #2c2c2c; 
+            color: white;
+        }
+
+        /* Estilo para o botão de tema ativo */
+        .botoes-temas button.ativo {
+            background-color: #00df65; 
+            color: #000; 
+            transform: translateY(-5px) scale(1.05); 
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            border: 2px solid #00df65; 
+        }
+
+        .botoes-temas button:hover {
+            background-color: #3e5a8e; /* Cor de hover original dos botões de tema */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .votacao-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; /* Espaçamento original do container de votação */
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 600px; 
+        }
+
+        .opcoes, .resultado {
+            margin-top: 15px; 
+            display: none;
+            text-align: center;
+            width: 100%; 
+        }
+
+        .opcao {
+            padding: 10px 20px; 
+            border: 1px solid #555; /* Borda original das opções */
+            border-radius: 12px; 
+            cursor: pointer;
+            margin: 8px auto; 
+            background-color: #333; /* Fundo original das opções */
+            color: #fff; 
+            width: fit-content;
+            transition: background-color 0.2s ease;
+            font-family: 'Montserrat', sans-serif; /* Fonte principal aplicada */
+        }
+
+        .opcao:hover {
+            background-color: #555; /* Hover original das opções */
+        }
+
+        .selecionado {
+            background-color: #00df65 !important; 
+            color: #000 !important; 
+        }
+
+        .mostrar {
+            display: block;
+        }
+
+        #resultado {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 25px; 
+        }
+
+        .acoes {
+            margin-top: 30px; 
+            display: flex;
+            gap: 20px; /* Espaçamento original das ações */
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .acoes button {
+            padding: 14px 24px; 
+            border: 2px solid #555; 
+            border-radius: 8px; 
+            background-color: #444; 
+            color: #eee; 
+            font-size: 16px; 
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif; /* Fonte principal aplicada */
+        }
+
+        .acoes button:hover {
+            background-color: #666; 
+            border-color: #777; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Estilos dos quadros de filmes */
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .image-box {
+            position: relative;
+            width: 220px; 
+            height: 380px; 
+            overflow: visible;
+            cursor: pointer;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); 
+        }
+
+        .image-box:hover img {
+            transform: scale(1.08); 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6); 
+        }
+
+        .text-panel {
+            position: absolute;
+            top: 0;
+            left: 105%; 
+            margin-left: 15px;
+            width: 320px; 
+            height: auto; 
+            background-color: #2c2c2c; 
+            color: #ffffff;
+            padding: 20px; 
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); 
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, left 0.3s ease; 
+            z-index: 10;
+            font-family: 'Montserrat', sans-serif; /* Fonte principal aplicada */
+        }
+
+        .image-box:hover .text-panel {
+            opacity: 1;
+            pointer-events: auto;
+            left: 100%; 
+        }
+
+        .text-panel h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .text-panel p {
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .avaliacao-estrelas {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px; 
+        }
+
+        .estrela {
+            font-size: 24px; 
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin: 0 3px; 
+        }
+
+        .estrela:hover,
+        .estrela.hover,
+        .estrela.selecionada {
+            color: gold;
+        }
+
+        /* --- Estilos do FOOTER --- */
+        footer {
+            background-color: transparent; /* Mantendo transparência */
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px; 
+            width: 100vw;
+            box-sizing: border-box;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            margin-top: 15px;
+        }
+
+        .footer-icons img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+        /* --- Fim dos Estilos do FOOTER --- */
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                margin-top: 10px;
+                gap: 15px; 
+            }
+
+            .logo {
+                margin: 0;
+                font-size: 1.5em;
+            }
+            .NerdFlixicon {
+                width: 40px;
+                height: auto;
+            }
+
+            .nav-item img {
+                width: 30px; 
+                height: 30px;
+            }
+
+            .container {
+                gap: 20px;
+            }
+
+            .image-box {
+                width: 180px;
+                height: 300px;
+            }
+
+            .text-panel {
+                left: 0;
+                top: 105%;
+                margin-left: 0;
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                padding: 15px;
+            }
+            .image-box:hover .text-panel {
+                left: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+            </a>
+            NerdFlix 
+        </div>
+        
+        <div class="nav-links">
+            <a href="pag2.html" class="nav-item">
+                <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                <span>Filmes</span>
+            </a>
+            <a href="curiosidades.html" class="nav-item">
+                <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                <span>Curiosidades</span>
+            </a>
+            <a href="assistirdepois.html" class="nav-item">
+                <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                <span>Assistir Depois</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                <span>Perfil</span>
+            </a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="image-box">
+            <img src="Imagens/minhahistoria.jpg" alt="Minha História">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>O documentário "Minha História" (Becoming), dirigido por Nadia Hallgren, acompanha a turnê de lançamento da autobiografia de Michelle Obama, ex-primeira-dama dos Estados Unidos. Lançado em 2020 na Netflix, o filme oferece um olhar íntimo sobre a vida de Michelle, desde sua infância em Chicago até sua experiência na Casa Branca, explorando temas como identidade, superação e empoderamento feminino.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/dilema.webp" alt="O Dilema das Redes">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>O Dilema das Redes (original: The Social Dilemma) é um documentário dirigido por Jeff Orlowski, lançado na Netflix em setembro de 2020. A obra explora os impactos das redes sociais na sociedade contemporânea, destacando como essas plataformas manipulam comportamentos e opiniões por meio de algoritmos projetados para maximizar o engajamento dos usuários.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/tempo.webp" alt="Quanto Tempo o Tempo Tem">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>O documentário "Quanto Tempo o Tempo Tem" (2015), dirigido por Adriana L. Dutra e co-dirigido por Walter Carvalho, é uma reflexão profunda sobre a percepção contemporânea do tempo. Com 76 minutos de duração, a obra reúne depoimentos de filósofos, cientistas, artistas e pensadores, como Arnaldo Jabor, Monja Coen, Marcelo Gleiser e André Comte-Sponville, para discutir como a sociedade moderna lida com a escassez de tempo e suas implicações na vida cotidiana.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/privacidade.jpg" alt="Privacidade Hackeada">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>O documentário segue a jornada de David Carroll, professor americano que descobre que suas informações pessoais, juntamente com as de 240 milhões de pessoas, foram coletadas sem consentimento para criar perfis políticos e influenciar as eleições dos Estados Unidos em 2016. Através de entrevistas com ex-funcionários da Cambridge Analytica, jornalistas investigativos e ativistas de privacidade, o filme revela como dados pessoais se tornaram ferramentas poderosas para manipulação política.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/humano.jpg" alt="Humano – Uma Viagem Pela Vida">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Humano – Uma Viagem Pela Vida é um documentário dirigido por Yann Arthus-Bertrand que reúne mais de 2.000 depoimentos de pessoas comuns de 60 países. Sem revelar nomes ou locais, o filme dá voz a camponeses, refugiados, soldados, condenados à pena de morte e outros, que compartilham suas visões sobre temas universais como amor, morte, discriminação, desigualdade, fome, esperança e sexo.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+    </div>
+
+    <main>
+        <h2>Sistema de Votação</h2>
+
+        <div class="botoes-temas">
+            <button onclick="mostrarOpcoes(1, this)">Relevância</button>
+            <button onclick="mostrarOpcoes(2, this)">Conteúdo</button>
+            <button onclick="mostrarOpcoes(3, this)">Narrativa</button>
+            <button onclick="mostrarOpcoes(4, this)">Apresentação dos fatos</button>
+        </div>
+
+        <div class="votacao-container">
+            <div class="opcoes" id="opcoes1">
+                <div class="opcao" onclick="votar(1, 'Minha História', this)">Minha História</div>
+                <div class="opcao" onclick="votar(1, 'O Dilema das Redes', this)">O Dilema das Redes</div>
+                <div class="opcao" onclick="votar(1, 'Quanto Tempo o Tempo Tem', this)">Quanto Tempo o Tempo Tem</div>
+                <div class="opcao" onclick="votar(1, 'Privacidade Hackeada', this)">Privacidade Hackeada</div>
+                <div class="opcao" onclick="votar(1, 'Humano – Uma Viagem Pela Vida', this)">Humano – Uma Viagem Pela Vida</div>
+            </div>
+
+            <div class="opcoes" id="opcoes2">
+                <div class="opcao" onclick="votar(2, 'Minha História', this)">Minha História</div>
+                <div class="opcao" onclick="votar(2, 'O Dilema das Redes', this)">O Dilema das Redes</div>
+                <div class="opcao" onclick="votar(2, 'Quanto Tempo o Tempo Tem', this)">Quanto Tempo o Tempo Tem</div>
+                <div class="opcao" onclick="votar(2, 'Privacidade Hackeada', this)">Privacidade Hackeada</div>
+                <div class="opcao" onclick="votar(2, 'Humano – Uma Viagem Pela Vida', this)">Humano – Uma Viagem Pela Vida</div>
+            </div>
+
+            <div class="opcoes" id="opcoes3">
+                <div class="opcao" onclick="votar(3, 'Minha História', this)">Minha História</div>
+                <div class="opcao" onclick="votar(3, 'O Dilema das Redes', this)">O Dilema das Redes</div>
+                <div class="opcao" onclick="votar(3, 'Quanto Tempo o Tempo Tem', this)">Quanto Tempo o Tempo Tem</div>
+                <div class="opcao" onclick="votar(3, 'Privacidade Hackeada', this)">Privacidade Hackeada</div>
+                <div class="opcao" onclick="votar(3, 'Humano – Uma Viagem Pela Vida', this)">Humano – Uma Viagem Pela Vida</div>
+            </div>
+
+            <div class="opcoes" id="opcoes4">
+                <div class="opcao" onclick="votar(4, 'Minha História', this)">Minha História</div>
+                <div class="opcao" onclick="votar(4, 'O Dilema das Redes', this)">O Dilema das Redes</div>
+                <div class="opcao" onclick="votar(4, 'Quanto Tempo o Tempo Tem', this)">Quanto Tempo o Tempo Tem</div>
+                <div class="opcao" onclick="votar(4, 'Privacidade Hackeada', this)">Privacidade Hackeada</div>
+                <div class="opcao" onclick="votar(4, 'Humano – Uma Viagem Pela Vida', this)">Humano – Uma Viagem Pela Vida</div>
+            </div>
+        </div>
+
+        <div class="acoes">
+            <button onclick="mostrarResultado()">Mostrar Opção Mais Votada</button>
+            <button onclick="voltarInicio()">Voltar à Tela Inicial</button>
+            <button onclick="refazerVotacao()">Refazer Votação</button>
+        </div>
+        
+        <div class="resultado" id="resultado"></div>
+    </main>
+    
+    <script>
+        let votos = {};
+        let votadoPorTema = {};
+
+        function mostrarOpcoes(n, elementoBotao) {
+            document.querySelectorAll('.botoes-temas button').forEach(btn => btn.classList.remove('ativo'));
+            if (elementoBotao) { 
+                elementoBotao.classList.add('ativo');
+            }
+
+            document.querySelectorAll('.opcoes').forEach(div => div.classList.remove('mostrar'));
+            document.getElementById(`opcoes${n}`).classList.add('mostrar');
+        }
+
+        function votar(tema, opcao, elemento) {
+            if (votadoPorTema[tema]) {
+                alert("Você já votou neste tema!");
+                return;
+            }
+
+            votos[opcao] = (votos[opcao] || 0) + 1;
+            votadoPorTema[tema] = true;
+
+            const div = document.getElementById(`opcoes${tema}`);
+            div.querySelectorAll('.opcao').forEach(el => el.classList.remove('selecionado'));
+            elemento.classList.add('selecionado');
+        }
+
+        function mostrarResultado() {
+            let maxVotos = 0;
+            let opcoesMax = [];
+
+            for (let [opcao, count] of Object.entries(votos)) {
+                if (count > maxVotos) {
+                    maxVotos = count;
+                    opcoesMax = [opcao];
+                } else if (count === maxVotos) {
+                    opcoesMax.push(opcao);
+                }
+            }
+
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (opcoesMax.length === 0) {
+                resultadoDiv.innerText = 'Nenhuma votação registrada ainda.';
+            } else if (opcoesMax.length === 1) {
+                resultadoDiv.innerText = `Opção mais votada: ${opcoesMax[0]} com ${maxVotos} voto(s)`;
+            } else {
+                resultadoDiv.innerText = `Empate entre: ${opcoesMax.join(', ')} com ${maxVotos} voto(s) cada`;
+            }
+
+            resultadoDiv.classList.add('mostrar');
+        }
+
+        function voltarInicio() {
+            window.location.href = 'pag2.html'; 
+        }
+
+        function refazerVotacao() {
+            votos = {};
+            votadoPorTema = {};
+
+            document.querySelectorAll('.opcao').forEach(el => el.classList.remove('selecionado'));
+            document.querySelectorAll('.opcoes').forEach(div => div.classList.remove('mostrar'));
+            document.getElementById('resultado').classList.remove('mostrar');
+            document.getElementById('resultado').innerText = '';
+            document.querySelectorAll('.botoes-temas button').forEach(btn => btn.classList.remove('ativo'));
+        }
+    </script>
+    <script>
+        document.querySelectorAll('.avaliacao-estrelas').forEach(container => {
+            const estrelas = container.querySelectorAll('.estrela');
+        
+            estrelas.forEach(estrela => {
+                estrela.addEventListener('click', () => {
+                    const valor = parseInt(estrela.getAttribute('data-valor'));
+                    container.setAttribute('data-avaliacao', valor);
+        
+                    estrelas.forEach((s, i) => {
+                        s.classList.toggle('selecionada', i < valor);
+                    });
+                });
+        
+                estrela.addEventListener('mouseover', () => {
+                    const valor = parseInt(estrela.getAttribute('data-valor'));
+                    estrelas.forEach((s, i) => {
+                        s.classList.toggle('hover', i < valor);
+                    });
+                });
+        
+                estrela.addEventListener('mouseout', () => {
+                    estrelas.forEach(s => s.classList.remove('hover'));
+                });
+            });
+        });
+    </script>
+
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+    
+</body>
+</html>

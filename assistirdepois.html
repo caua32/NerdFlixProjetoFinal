@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NerdFlix - Assistir Depois</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        html, body { /* Adicionado html, body para o overflow-x */
+            overflow-x: hidden; /* Impede o scroll horizontal */
+            margin: 0;
+            background-image: url(Imagens/fundoapi.jpg);
+            font-family: 'Montserrat', sans-serif;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #050525;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #fff; /* Alterado para branco para melhor contraste com o fundo */
+            display: flex;
+            flex-direction: column;
+        }
+        h1, h2 {
+            color: #e9ecef;
+            /* Mantido Arial Black para o logo e títulos principais para impacto, como no seu código */
+            font-family: 'Arial Black', Gadget, sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-align: center;
+            margin-top: 40px;
+        }
+        .add-movie-section {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            color: #333333;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        .add-movie-section input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 18px;
+            background-color: #e50914;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            /* Aplicado Montserrat aos botões para consistência */
+            font-family: 'Montserrat', sans-serif;
+        }
+        button:hover {
+            background-color: #b20710;
+        }
+        #lista-filmes {
+            margin: 30px auto;
+            max-width: 800px;
+            border-top: 2px solid #ddd;
+            padding-top: 20px;
+            flex-grow: 1;
+            /* Ajustado a cor do texto para contraste com o background */
+            color: #333;
+        }
+        #lista-filmes div {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        #lista-filmes div:hover {
+            transform: translateY(-3px);
+        }
+        #lista-filmes img {
+            border-radius: 4px;
+            margin-right: 15px;
+            border: 1px solid #eee;
+        }
+        #lista-filmes h3 {
+            margin: 0 0 5px 0;
+            color: #34495e;
+        }
+        #lista-filmes p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        /* --- Navbar Styles (ajustado para consistência) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color: transparent; /* Mantido transparente */
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3); /* Adicionado box-shadow como na primeira página */
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 400; /* Ajustado para 400 para consistência */
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #faf9f9;
+            font-family: 'Arial Black', Gadget, sans-serif; /* Mantido como definido na primeira página */
+        }
+
+        .NerdFlixicon{
+            width: 50px; /* Ajustado para 50px para consistência */
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #e50914;
+        }
+
+        .nav-item img {
+            width: 35px;
+            height: 35px;
+            margin-bottom: 5px;
+            transition: filter 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2);
+        }
+
+        .nav-item span {
+            font-size: 0.8em;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif; /* Aplicado Montserrat ao texto do nav-item */
+        }
+
+        #search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            max-width: calc(100% - 40px);
+            background-color: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-height: 300px;
+            overflow-y: auto;
+            color: #333;
+        }
+
+        .movie-suggestion {
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+
+        .movie-suggestion:hover {
+            background-color: #f0f0f0;
+        }
+
+        .movie-suggestion:last-child {
+            border-bottom: none;
+        }
+
+        /* --- Estilos do FOOTER (adicionado para consistência) --- */
+        footer {
+            background-color: transparent;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: auto; /* Garante que o footer fique no final da página */
+            width: 100vw;
+            box-sizing: border-box;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 15px;
+        }
+
+        .footer-icons img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+        /* --- Fim dos Estilos do FOOTER --- */
+
+        /* Responsividade (mantida e adaptada) */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                margin-top: 10px;
+                gap: 15px;
+            }
+
+            .logo {
+                margin: 0;
+                font-size: 1.5em;
+            }
+            .NerdFlixicon {
+                width: 40px;
+                height: auto;
+            }
+
+            .nav-item img {
+                width: 30px;
+                height: 30px;
+            }
+            .add-movie-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .add-movie-section input[type="text"],
+            .add-movie-section button {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+             #search-results {
+                max-width: 100%;
+             }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+            </a>
+            NerdFlix 
+        </div>
+        
+        <div class="nav-links">
+            <a href="pag2.html" class="nav-item">
+                <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                <span>Filmes</span>
+            </a>
+            <a href="curiosidades.html" class="nav-item">
+                <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                <span>Curiosidades</span>
+            </a>
+            <a href="assistirdepois.html" class="nav-item">
+                <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                <span>Assistir Depois</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                <span>Perfil</span>
+            </a>
+        </div>
+    </div>
+
+    <h1>Procure os filmes que deseja adicionar:</h1>
+
+    <div class="add-movie-section">
+        <label for="nome-filme-input">Pesquisar e Adicionar Filme:</label>
+        <input type="text" id="nome-filme-input" placeholder="(Ex: Spider-Man)">
+        <button id="adicionar-pelo-nome-btn">Buscar Filme</button>
+        <div id="search-results"></div>
+    </div>
+
+    <div id="lista-filmes">
+        <p>Carregando lista de filmes...</p>
+    </div>
+
+    <script src="Cliente.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>NerdFlix - Votação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        html, body {
+            overflow-x: hidden; /* Impede o scroll horizontal */
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            padding: 0;
+            min-height: 100vh;
+            background-image: url(Imagens/fundoazul.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Estilos do CABEÇALHO (Navbar) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color: transparent; /* Alterado de #000000 para transparent */
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8em; /* Ajustado */
+            font-weight: 400; /* Ajustado */
+            display: flex;
+            align-items: center;      
+            gap: 5px;
+            color: #faf9f9; 
+            font-family: 'Arial Black', Gadget, sans-serif; /* Fonte do logo mantida */
+        }
+
+        .NerdFlixicon{
+            width: 50px; /* Ajustado */
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px; /* Ajustado */
+        }
+
+        .nav-item { 
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            text-decoration: none; 
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #e50914; /* Cor de hover mantida */
+        }
+
+        .nav-item img {
+            width: 35px; /* Ajustado */
+            height: 35px;
+            margin-bottom: 5px; /* Ajustado */
+            transition: filter 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2); 
+        }
+
+        .nav-item span { /* Novo elemento para o texto dos links */
+            font-size: 0.8em;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif; /* Fonte Montserrat aplicada */
+        }
+        /* --- Fim dos Estilos do CABEÇALHO (Navbar) --- */
+
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            flex-grow: 1; /* Adicionado para empurrar o footer para baixo */
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .botoes-temas {
+            display: flex;
+            justify-content: center;
+            gap: 60px; /* Ajustado */
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo base para todos os botões */
+        button {
+            padding: 16px; /* Ajustado */
+            border: none;
+            border-radius: 12px;
+            background-color: #2c2c2c; /* Cor ajustada */
+            color: white;
+            font-size: 18px; /* Ajustado */
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif; /* Fonte Montserrat aplicada */
+        }
+
+        /* Estilo para os botões de tema (Mensagem, Cenografia, etc.) */
+        .botoes-temas button {
+            background-color: #2c2c2c; /* Cor original dos botões de tema */
+            color: white;
+        }
+
+        /* Estilo para o botão de tema ativo */
+        .botoes-temas button.ativo {
+            background-color: #00df65; /* Cor verde da Twitch para o botão ativo */
+            color: #000; /* Texto preto para o botão ativo */
+            transform: translateY(-5px) scale(1.05); /* Efeito de "saltar" */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            border: 2px solid #00df65; /* Borda para combinar */
+        }
+
+        .botoes-temas button:hover {
+            background-color: #3e5a8e; /* Hover para botões de tema */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .votacao-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; /* Ajustado */
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 600px; /* Adicionado para consistência */
+        }
+
+        .opcoes, .resultado {
+            margin-top: 15px; /* Ajustado */
+            display: none;
+            text-align: center;
+            width: 100%; /* Adicionado */
+        }
+
+        .opcao {
+            padding: 10px 20px; /* Ajustado */
+            border: 1px solid #555; /* Cor ajustada */
+            border-radius: 12px; /* Ajustado */
+            cursor: pointer;
+            margin: 8px auto; /* Ajustado */
+            background-color: #333; /* Cor ajustada */
+            color: #fff; /* Cor ajustada */
+            width: fit-content;
+            transition: background-color 0.2s ease;
+        }
+
+        .opcao:hover {
+            background-color: #555; /* Cor ajustada */
+        }
+
+        .selecionado {
+            background-color: #00df65 !important; /* Cor ajustada */
+            color: #000 !important; /* Cor ajustada */
+        }
+
+        .mostrar {
+            display: block;
+        }
+
+        #resultado {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 25px; /* Ajustado */
+        }
+
+        .acoes {
+            margin-top: 30px; /* Ajustado */
+            display: flex;
+            gap: 20px; /* Ajustado */
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .acoes button {
+            padding: 14px 24px; /* Ajustado */
+            border: 2px solid #555; /* Ajustado */
+            border-radius: 8px; /* Ajustado */
+            background-color: #444; /* Ajustado */
+            color: #eee; /* Ajustado */
+            font-size: 16px; /* Ajustado */
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif; /* Fonte Montserrat aplicada */
+        }
+
+        .acoes button:hover {
+            background-color: #666; /* Ajustado */
+            border-color: #777; /* Ajustado */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Estilos dos quadros de filmes */
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* Ajustado */
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .image-box {
+            position: relative;
+            width: 220px; /* Ajustado */
+            height: 380px; /* Ajustado */
+            overflow: visible;
+            cursor: pointer;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px; /* Ajustado */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); /* Ajustado */
+        }
+
+        .image-box:hover img {
+            transform: scale(1.08); /* Ajustado */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6); /* Ajustado */
+        }
+
+        .text-panel {
+            position: absolute;
+            top: 0;
+            left: 105%; /* Ajustado */
+            margin-left: 15px;
+            width: 320px; /* Ajustado */
+            height: auto; /* Ajustado */
+            background-color: #2c2c2c; /* Cor ajustada */
+            color: #ffffff;
+            padding: 20px; /* Ajustado */
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); /* Ajustado */
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, left 0.3s ease; /* Adicionado left para transição */
+            z-index: 10;
+            font-family: 'Montserrat', sans-serif; /* Fonte Montserrat aplicada */
+        }
+
+        .image-box:hover .text-panel {
+            opacity: 1;
+            pointer-events: auto;
+            left: 100%; /* Ajustado */
+        }
+
+        .text-panel h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .text-panel p {
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .avaliacao-estrelas {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px; /* Ajustado */
+        }
+
+        .estrela {
+            font-size: 24px; /* Ajustado */
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.2s;
+            margin: 0 3px; /* Adicionado */
+        }
+
+        .estrela:hover,
+        .estrela.hover,
+        .estrela.selecionada {
+            color: gold;
+        }
+
+        /* --- Estilos do FOOTER --- */
+        footer {
+            background-color: transparent; /* Alterado de #050525 para transparent */
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px; /* Ajustado */
+            width: 100vw;
+            box-sizing: border-box;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            margin-top: 15px;
+        }
+
+        .footer-icons img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+        /* --- Fim dos Estilos do FOOTER --- */
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                margin-top: 10px;
+                gap: 15px; /* Ajustado */
+            }
+
+            .logo {
+                margin: 0;
+                font-size: 1.5em;
+            }
+            .NerdFlixicon {
+                width: 40px;
+                height: auto;
+            }
+
+            .nav-item img {
+                width: 30px; 
+                height: 30px;
+            }
+
+            .botoes-temas {
+                gap: 15px;
+            }
+
+            .container {
+                gap: 20px;
+            }
+
+            .image-box {
+                width: 180px;
+                height: 300px;
+            }
+
+            .text-panel {
+                left: 0;
+                top: 105%;
+                margin-left: 0;
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                padding: 15px;
+            }
+            .image-box:hover .text-panel {
+                left: 0; /* Ajusta para aparecer abaixo da imagem em telas pequenas */
+            }
+
+            .acoes {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+            </a>
+            NerdFlix 
+        </div>
+        
+        <div class="nav-links">
+            <a href="pag2.html" class="nav-item">
+                <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                <span>Filmes</span>
+            </a>
+            <a href="curiosidades.html" class="nav-item">
+                <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                <span>Curiosidades</span>
+            </a>
+            <a href="assistirdepois.html" class="nav-item">
+                <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                <span>Assistir Depois</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                <span>Perfil</span>
+            </a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="image-box">
+            <img src="Imagens/ilha.jpg" alt="Ilha do Medo">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Ilha do Medo segue dois agentes federais, Teddy Daniels e Chuck Aule, que são enviados para investigar o desaparecimento de uma prisioneira de um hospital psiquiátrico localizado em uma ilha isolada. À medida que exploram o local, começam a descobrir segredos sombrios e perturbadores, e Teddy se vê confrontado com seus próprios traumas psicológicos, levando a uma reviravolta aterrorizante.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/nilo.jpg" alt="Morte no Nilo">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Morte no Nilo é um mistério de assassinato que segue o detetive Hercule Poirot enquanto ele investiga o assassinato de uma rica herdeira, Linnet Ridgeway, durante uma viagem de luxo pelo rio Nilo, no Egito. À medida que Poirot interroga os passageiros do barco, ele descobre uma teia de mentiras, intrigas e motivos ocultos, em uma busca para revelar o assassino entre os suspeitos.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/sozinha.jpg" alt="Sozinha">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Após ser sequestrada por um assassino, Jessica consegue escapar e se vê perdida na floresta. Ferida e sem recursos, ela luta pela sobrevivência enquanto o perseguidor, implacável, tenta capturá-la. Em uma luta desesperada pela vida, ela precisa usar toda sua astúcia e coragem para escapar das garras do predador e encontrar uma maneira de se salvar.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/box.jpeg" alt="Bird Box">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>Em um mundo pós-apocalíptico, uma força misteriosa faz com que as pessoas se suicidem ao ver criaturas assustadoras. Malorie, uma mãe, tenta proteger seus filhos enquanto enfrenta essa ameaça invisível. Para sobreviver, eles devem navegar por um mundo repleto de perigos, sem nunca abrir os olhos, pois qualquer visão das criaturas pode ser fatal.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+
+        <div class="image-box">
+            <img src="Imagens/jogo.jpg" alt="O Jogo da Imitação">
+            <div class="text-panel">
+                <h3>Sinopse</h3>
+                <p>O Jogo da Imitação conta a história real de Alan Turing, um matemático brilhante que lidera uma equipe de criptógrafos britânicos durante a Segunda Guerra Mundial. Turing é responsável por decifrar o código Enigma, usado pelos nazistas, uma conquista crucial para vencer a guerra. Contudo, ele enfrenta discriminação devido à sua orientação sexual, enquanto luta para ser reconhecido por suas contribuições e pelo impacto de seu trabalho.</p>
+            </div>
+            <div class="avaliacao-estrelas" data-avaliacao="0">
+                <span class="estrela" data-valor="1">&#9733;</span>
+                <span class="estrela" data-valor="2">&#9733;</span>
+                <span class="estrela" data-valor="3">&#9733;</span>
+                <span class="estrela" data-valor="4">&#9733;</span>
+                <span class="estrela" data-valor="5">&#9733;</span>
+            </div>  
+        </div>
+    </div>
+    
+    <main>
+        <h2>Sistema de Votação</h2>
+
+        <div class="botoes-temas">
+            <button onclick="mostrarOpcoes(1, this)">Mensagem</button>
+            <button onclick="mostrarOpcoes(2, this)">Cenografia</button>
+            <button onclick="mostrarOpcoes(3, this)">Trilha sonora</button>
+            <button onclick="mostrarOpcoes(4, this)">Efeitos visuais</button>
+        </div>
+
+        <div class="votacao-container">
+            <div class="opcoes" id="opcoes1">
+                <div class="opcao" onclick="votar(1, 'Ilha do Medo', this)">Ilha do Medo</div>
+                <div class="opcao" onclick="votar(1, 'Morte no Nilo', this)">Morte no Nilo</div>
+                <div class="opcao" onclick="votar(1, 'Sozinha', this)">Sozinha</div>
+                <div class="opcao" onclick="votar(1, 'Bird Box', this)">Bird Box</div>
+                <div class="opcao" onclick="votar(1, 'O Jogo da Imitação', this)">O Jogo da Imitação</div>
+            </div>
+
+            <div class="opcoes" id="opcoes2">
+                <div class="opcao" onclick="votar(2, 'Ilha do Medo', this)">Ilha do Medo</div>
+                <div class="opcao" onclick="votar(2, 'Morte no Nilo', this)">Morte no Nilo</div>
+                <div class="opcao" onclick="votar(2, 'Sozinha', this)">Sozinha</div>
+                <div class="opcao" onclick="votar(2, 'Bird Box', this)">Bird Box</div>
+                <div class="opcao" onclick="votar(2, 'O Jogo da Imitação', this)">O Jogo da Imitação</div>
+            </div>
+
+            <div class="opcoes" id="opcoes3">
+                <div class="opcao" onclick="votar(3, 'Ilha do Medo', this)">Ilha do Medo</div>
+                <div class="opcao" onclick="votar(3, 'Morte no Nilo', this)">Morte no Nilo</div>
+                <div class="opcao" onclick="votar(3, 'Sozinha', this)">Sozinha</div>
+                <div class="opcao" onclick="votar(3, 'Bird Box', this)">Bird Box</div>
+                <div class="opcao" onclick="votar(3, 'O Jogo da Imitação', this)">O Jogo da Imitação</div>
+            </div>
+
+            <div class="opcoes" id="opcoes4">
+                <div class="opcao" onclick="votar(4, 'Ilha do Medo', this)">Ilha do Medo</div>
+                <div class="opcao" onclick="votar(4, 'Morte no Nilo', this)">Morte no Nilo</div>
+                <div class="opcao" onclick="votar(4, 'Sozinha', this)">Sozinha</div>
+                <div class="opcao" onclick="votar(4, 'Bird Box', this)">Bird Box</div>
+                <div class="opcao" onclick="votar(4, 'O Jogo da Imitação', this)">O Jogo da Imitação</div>
+            </div>
+        </div>
+
+        <div class="acoes">
+            <button onclick="mostrarResultado()">Mostrar Opção Mais Votada</button>
+            <button onclick="voltarInicio()">Voltar à Tela Inicial</button>
+            <button onclick="refazerVotacao()">Refazer Votação</button>
+        </div>
+        
+        <div class="resultado" id="resultado"></div>
+    </main>
+    
+    <script>
+        let votos = {};
+        let votadoPorTema = {};
+
+        function mostrarOpcoes(n, elementoBotao) {
+            // Remove a classe 'ativo' de todos os botões de tema
+            document.querySelectorAll('.botoes-temas button').forEach(btn => btn.classList.remove('ativo'));
+            // Adiciona a classe 'ativo' ao botão clicado
+            elementoBotao.classList.add('ativo');
+
+            document.querySelectorAll('.opcoes').forEach(div => div.classList.remove('mostrar'));
+            document.getElementById(`opcoes${n}`).classList.add('mostrar');
+        }
+
+        function votar(tema, opcao, elemento) {
+            if (votadoPorTema[tema]) {
+                alert("Você já votou neste tema!");
+                return;
+            }
+
+            votos[opcao] = (votos[opcao] || 0) + 1;
+            votadoPorTema[tema] = true;
+
+            const div = document.getElementById(`opcoes${tema}`);
+            div.querySelectorAll('.opcao').forEach(el => el.classList.remove('selecionado'));
+            elemento.classList.add('selecionado');
+        }
+
+        function mostrarResultado() {
+            let maxVotos = 0;
+            let opcoesMax = [];
+
+            for (let [opcao, count] of Object.entries(votos)) {
+                if (count > maxVotos) {
+                    maxVotos = count;
+                    opcoesMax = [opcao];
+                } else if (count === maxVotos) {
+                    opcoesMax.push(opcao);
+                }
+            }
+
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (opcoesMax.length === 0) {
+                resultadoDiv.innerText = 'Nenhuma votação registrada ainda.';
+            } else if (opcoesMax.length === 1) {
+                resultadoDiv.innerText = `Opção mais votada: ${opcoesMax[0]} com ${maxVotos} voto(s)`;
+            } else {
+                resultadoDiv.innerText = `Empate entre: ${opcoesMax.join(', ')} com ${maxVotos} voto(s) cada`;
+            }
+
+            resultadoDiv.classList.add('mostrar');
+        }
+
+        function voltarInicio() {
+            // Redireciona para a página inicial (dos 3 botoes)
+            window.location.href = 'pag2.html'; 
+        }
+
+        function refazerVotacao() {
+            // Resetar dados
+            votos = {};
+            votadoPorTema = {};
+
+            // Resetar UI
+            document.querySelectorAll('.opcao').forEach(el => el.classList.remove('selecionado'));
+            document.querySelectorAll('.opcoes').forEach(div => div.classList.remove('mostrar'));
+            document.getElementById('resultado').classList.remove('mostrar');
+            document.getElementById('resultado').innerText = '';
+            // Remove a classe 'ativo' de todos os botões de tema ao refazer a votação
+            document.querySelectorAll('.botoes-temas button').forEach(btn => btn.classList.remove('ativo'));
+        }
+    </script>
+    <script>
+        document.querySelectorAll('.avaliacao-estrelas').forEach(container => {
+            const estrelas = container.querySelectorAll('.estrela');
+        
+            estrelas.forEach(estrela => {
+                estrela.addEventListener('click', () => {
+                    const valor = parseInt(estrela.getAttribute('data-valor'));
+                    container.setAttribute('data-avaliacao', valor);
+        
+                    estrelas.forEach((s, i) => {
+                        s.classList.toggle('selecionada', i < valor);
+                    });
+                });
+        
+                estrela.addEventListener('mouseover', () => {
+                    const valor = parseInt(estrela.getAttribute('data-valor'));
+                    estrelas.forEach((s, i) => {
+                        s.classList.toggle('hover', i < valor);
+                    });
+                });
+        
+                estrela.addEventListener('mouseout', () => {
+                    estrelas.forEach(s => s.classList.remove('hover'));
+                });
+            });
+        });
+    </script>
+
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+    
+</body>
+</html>

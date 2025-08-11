@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>NerdFlix - Curiosidades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            /* Usando a imagem de fundo original da sua primeira base */
+            background-image: url(fundocuri.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif; /* Fonte principal padronizada */
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden; /* Impede o scroll horizontal */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Estilos do CABEÇALHO (Navbar) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color: transparent;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 400;
+            display: flex;
+            align-items: center;      
+            gap: 5px;
+            color: #faf9f9; 
+            font-family: 'Arial Black', Gadget, sans-serif; /* Fonte da logo mantida */
+        }
+
+        .NerdFlixicon{
+            width: 50px;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-item { 
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            text-decoration: none; 
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #e50914; 
+        }
+
+        .nav-item img {
+            width: 35px;
+            height: 35px;
+            margin-bottom: 5px;
+            transition: filter 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2); 
+        }
+
+        .nav-item span {
+            font-size: 0.8em;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif; /* Fonte dos itens de navegação padronizada */
+        }
+        /* --- Fim dos Estilos do CABEÇALHO (Navbar) --- */
+
+        main {
+            flex-grow: 1; /* Permite que o conteúdo principal ocupe o espaço restante */
+        }
+
+        .header {
+            margin-top: 80px; /* Mantido como no seu código */
+        }
+
+        .titulo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .titulo h2 {
+            font-size: 2.5rem; /* Aumentei um pouco para melhor visibilidade */
+            color: #fffdfd;
+            font-family: 'Montserrat', sans-serif; /* Fonte padronizada */
+            margin-top: 30px; /* Adicionado um pouco de margem superior */
+            margin-bottom: 50px;
+        }
+
+        /* Estilos do grid de cards */
+        .grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* espaço entre as colunas */
+            margin: 40px 20px;
+            flex-wrap: wrap; /* Adicionado para quebrar linhas em telas menores */
+        }
+        
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* espaço entre os cards */
+            width: 250px; /* largura fixa para cada coluna */
+        }
+        
+        /* Cards */
+        .card {
+            perspective: 1000px;
+            padding-top: 0; /* Removido padding-top desnecessário, já que a imagem está no card-front */
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            border-radius: 8px; /* Adicionado para a borda arredondada no card-inner também */
+        }
+        
+        .card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+            box-sizing: border-box; /* Para incluir padding na largura/altura */
+        }
+        
+        /* Frente com imagem */
+        .card-front {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        /* Verso */
+        .card-back {
+            background-color: rgba(0,0,0,0.9); /* Um pouco mais escuro para melhor leitura */
+            transform: rotateY(180deg);
+            font-weight: normal;
+            font-size: 0.9rem; /* Levemente menor para caber mais texto */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.4; /* Melhorar legibilidade do texto */
+            font-family: 'Montserrat', sans-serif; /* Fonte padronizada */
+        }
+        
+        /* Imagens para os cards (troque os nomes dos arquivos para os corretos) */
+        .card-invocacao .card-front { background-image: url('Imagens/invoca2.jpg'); }
+        .card-avatar .card-front { background-image: url('Imagens/avatarc.jpg'); }
+        .card-senhoraneis .card-front { background-image: url('Imagens/senhoraneis.jpg'); }
+        
+        .card-lalaland .card-front { background-image: url('Imagens/landc.jpg'); }
+        .card-nasceumaestrela .card-front { background-image: url('Imagens/estrelacr.jpg'); }
+        .card-ateoultimohomem .card-front { background-image: url('Imagens/ultimoc.jpg'); }
+        
+        .card-vampirediaries .card-front { background-image: url('Imagens/vampireofc.jpg'); }
+        .card-gameofthrones .card-front { background-image: url('Imagens/gamec.webp'); }
+        .card-breakingbad .card-front { background-image: url('Imagens/badc.jpg'); }
+        
+        .card-friends .card-front { background-image: url('Imagens/friends.webp'); }
+        .card-vikings .card-front { background-image: url('Imagens/vikingsc.jpg'); }
+        .card-irmandade .card-front { background-image: url('Imagens/irmandadec.jpg'); }
+
+        /* --- Estilos do FOOTER --- */
+        footer {
+            background-color: transparent;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0; /* Padding padronizado */
+            margin-top: 50px; /* Margem padronizada */
+            width: 100vw;
+            box-sizing: border-box;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            margin-top: 15px;
+        }
+
+        .footer-icons img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 10px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                margin-top: 10px;
+                gap: 15px; 
+            }
+
+            .logo {
+                margin: 0;
+                font-size: 1.5em;
+            }
+            .NerdFlixicon {
+                width: 40px;
+                height: auto;
+            }
+
+            .nav-item img {
+                width: 30px; 
+                height: 30px;
+            }
+
+            .grid {
+                flex-direction: column; /* Colunas empilhadas em telas menores */
+                align-items: center;
+                gap: 30px;
+            }
+
+            .column {
+                width: 90%; /* Ocupa mais largura em telas menores */
+                max-width: 300px; /* Limite para não ficar muito grande */
+            }
+
+            .card-inner {
+                height: 180px; /* Ajuste na altura dos cards para telas menores */
+            }
+
+            .card-front, .card-back {
+                font-size: 1.1rem; /* Ajuste no tamanho da fonte dos cards */
+            }
+
+            .card-back {
+                font-size: 0.85rem;
+                padding: 15px;
+            }
+
+            .titulo h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+                </a>
+                NerdFlix 
+            </div>
+            
+            <div class="nav-links">
+                <a href="pag2.html" class="nav-item">
+                    <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                    <span>Filmes</span>
+                </a>
+                <a href="curiosidades.html" class="nav-item">
+                    <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                    <span>Curiosidades</span>
+                </a>
+                <a href="assistirdepois.html" class="nav-item">
+                    <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                    <span>Assistir Depois</span>
+                </a>
+                <a href="perfil.html" class="nav-item">
+                    <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                    <span>Perfil</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="titulo">
+            <h2>Curiosidades</h2>
+        </div>
+    </main>
+
+    <main class="grid">
+        <div class="column">
+            <div class="card card-invocacao">
+                <div class="card-inner">
+                    <div class="card-front">Invocação do Mal</div>
+                    <div class="card-back">Durante as filmagens do primeiro filme Invocação do Mal, o ator que interpreta Ed Warren, compartilhou experiências estranhas nos bastidores. Em uma entrevista, ele mencionou que a jovem atriz Joey King, que interpreta uma das filhas da família assombrada, apareceu misteriosamente com hematomas por todo o corpo. </div>
+                </div>
+            </div>
+            
+            <div class="card card-avatar">
+                <div class="card-inner">
+                    <div class="card-front">Avatar</div>
+                    <div class="card-back">Na etapa de pré-produção do filme, Cameron levou a equipe para o Havaí, um destino geograficamente semelhante ao ambiente que ele havia imaginado para Pandora, com o objetivo de treiná-los na interação com o espaço.</div>
+                </div>
+            </div>
+            
+            <div class="card card-senhoraneis">
+                <div class="card-inner">
+                    <div class="card-front">O Senhor dos Anéis</div>
+                    <div class="card-back">Viggo Mortensen quebrou dois dedos do pé chutando um capacete.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="column">
+            <div class="card card-lalaland">
+                <div class="card-inner">
+                    <div class="card-front">Lala Land</div>
+                    <div class="card-back">Todas as performances de piano do filme foram gravadas pelo pianista Randy Kerber durante a pré-produção. Depois, Ryan Gosling teve aulas intensivas de piano, e no período de gravação do filme, já era capaz de tocar todas as músicas no piano, sem o uso de dublê.</div>
+                </div>
+            </div>
+            
+            <div class="card card-nasceumaestrela">
+                <div class="card-inner">
+                    <div class="card-front">Nasce uma Estrela</div>
+                    <div class="card-back">Este é o primeiro longa-metragem dirigido por Bradley Cooper.</div>
+                </div>
+            </div>
+            
+            <div class="card card-ateoultimohomem">
+                <div class="card-inner">
+                    <div class="card-front">Até o Ultimo Homem</div>
+                    <div class="card-back">Quando questionado sobre o número de pessoas que Desmond T. Doss já salvou, ele afirmou diz ser em torno de 50 vidas. No entanto, testemunhas afirmam que o número, a verdade, é em torno de 100.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="column">
+            <div class="card card-vampirediaries">
+                <div class="card-inner">
+                    <div class="card-front">The Vampire Diaries</div>
+                    <div class="card-back">O final da série poderia ter sido diferente, com Damon e Stefan morrendo e Elena vivendo com Matt ou como médica. </div>
+                </div>
+            </div>
+            
+            <div class="card card-gameofthrones">
+                <div class="card-inner">
+                    <div class="card-front">Game of Thrones</div>
+                    <div class="card-back">O episódio final da série Game of Thrones custou cerca de 15 milhões de dólares para ser produzido, o mais caro da história da TV até hoje.</div>
+                </div>
+            </div>
+            
+            <div class="card card-breakingbad">
+                <div class="card-inner">
+                    <div class="card-front">Breaking Bad</div>
+                    <div class="card-back">As cores das roupas dos personagens mudam conforme suas emoções e desenvolvimento. Por exemplo, Walter começa usando cores claras e termina usando preto ou verde-escuro.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="column">
+            <div class="card card-friends">
+                <div class="card-inner">
+                    <div class="card-front">Friends</div>
+                    <div class="card-back">Antes do piloto ser comprado pela NBC, os criadores Marta Kauffman e David Crane tinham o nome Insomnia Cafe em mente para batizar o famoso seriado. Após a compra pela NBC, o nome mudou para Friends Like Us, mas antes de ir ao ar, a série foi nomeada apenas como Friends. </div>
+                </div>
+            </div>
+            
+            <div class="card card-vikings">
+                <div class="card-inner">
+                    <div class="card-front">Vikings</div>
+                    <div class="card-back">O personagem Rollo, irmão de Ragnar, foi inspirado em Hrolf, um viking real que também era conhecido como Rollo em latim e que buscou conquistar territórios na França, que hoje são conhecidos como Normandia. </div>
+                </div>
+            </div>
+            
+            <div class="card card-irmandade">
+                <div class="card-inner">
+                    <div class="card-front">Irmandade</div>
+                    <div class="card-back">Um dos pavilhões da prisão onde a série foi gravada, a Penitenciária Estadual de Piraquara, estava em funcionamento, com presos de outras áreas sendo usados como figurantes. </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>NerdFlix - Página Inicial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url(Imagens/fundoteste.jpg);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background-color: transparent; 
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 400;
+            display: flex;
+            align-items: center;      
+            gap: 5px;
+            color: #faf9f9; 
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+
+        .NerdFlixicon{
+            width: 50px; 
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px; 
+        }
+
+        .nav-item { 
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            text-decoration: none; 
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #e50914; 
+        }
+
+        .nav-item img {
+            width: 35px; 
+            height: 35px;
+            margin-bottom: 5px; 
+            transition: filter 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(330deg) brightness(1.2); 
+        }
+
+        .nav-item span { 
+            font-size: 0.8em;
+            text-align: center;
+            font-family: Arial, sans-serif; 
+        }
+
+        .main-content {
+            flex-grow: 1; 
+        }
+
+        .dropdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px; /* <--- AUMENTADO O ESPAÇAMENTO AQUI */
+            margin-top: 80px;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            padding: 16px;
+            width: 200px;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            text-align: center; 
+            font-weight: 400; 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 18px; 
+            letter-spacing: 0.5px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            transition: all 0.3s ease; 
+            background-color: #2c2c2c; 
+            color: white; 
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 12px;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-radius: 12px;
+            font-weight: bold; 
+            font-family: Arial, sans-serif; 
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color: #3e5a8e; 
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4); 
+            transform: translateY(-3px); 
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            height: 400px; 
+            margin: 50px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: #000;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+        }
+
+        .prev {
+            left: 15px;
+        }
+
+        .next {
+            right: 15px;
+        }
+        
+        footer {
+            background-color: transparent; 
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 300px; 
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; 
+            margin-top: 15px;
+        }
+
+        .footer-icons img {
+            width: 40px; 
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-icons img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img class="NerdFlixicon" src="Imagens/NerdFlix.png" alt="NerdFlix Logo">
+            </a>
+            NerdFlix 
+        </div>
+        
+        <div class="nav-links">
+            <a href="pag2.html" class="nav-item">
+                <img src="Imagens/icons8-cinema-50.png" alt="Filmes">
+                <span>Filmes</span>
+            </a>
+            <a href="curiosidades.html" class="nav-item">
+                <img src="Imagens/icons8-comunidade-96.png" alt="Comunidade">
+                <span>Curiosidades</span>
+            </a>
+            <a href="comu.html" class="nav-item">
+                <img src="Imagens/icons8-estrela-96.png" alt="Estrela">
+                <span>Comunidade</span>
+            </a>
+            <a href="sugestão.html" class="nav-item">
+                <img src="Imagens/icons8-lista-96 (1).png" alt="Lista">
+                <span>Feedback</span>
+            </a>
+            <a href="assistirdepois.html" class="nav-item">
+                <img src="Imagens/icons8-olho-96.png" alt="Olho">
+                <span>Assistir Depois</span>
+            </a>
+            <a href="perfil.html" class="nav-item">
+                <img src="Imagens/icons8-usuário-homem-com-círculo-24 (1).png" alt="Perfil">
+                <span>Perfil</span>
+            </a>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="slider">
+            <div class="slides">
+                <div class="slide"><img src="Imagens/frodo.jpg" alt="Carrosel 1" /></div>
+                <div class="slide"><img src="Imagens/king.jpg" alt="Carrosel 2" /></div>
+                <div class="slide"><img src="Imagens/posterinter.jpg" alt="Carrosel 3" /></div>
+            </div>
+            <button class="prev"></button>
+            <button class="next"></button>
+        </div>
+
+        <div class="dropdown-container">
+            <div class="dropdown">
+                <button class="dropbtn">FILMES</button>
+                <div class="dropdown-content">
+                    <a href="vot1.html">Ação</a>
+                    <a href="vot2.html">Aventura</a>
+                    <a href="vot3.html">Comédia</a>
+                    <a href="vot4.html">Drama</a>
+                    <a href="vot5.html">Fantasia</a>
+                    <a href="vot6.html">Ficção Científica</a>
+                    <a href="vot7.html">Mistério</a>
+                    <a href="vot8.html">Musical</a>
+                    <a href="vot9.html">Romance</a>
+                    <a href="vot10.html">Terror</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn">SÉRIES</button>
+                <div class="dropdown-content">
+                    <a href="vot11.html">Ação</a>
+                    <a href="vot12.html">Aventura</a>
+                    <a href="vot13.html">Comédia</a>
+                    <a href="vot14.html">Drama</a>
+                    <a href="vot15.html">Fantasia</a>
+                    <a href="vot16.html">Ficção Científica</a>
+                    <a href="vot17.html">Mistério</a>
+                    <a href="vot18.html">Musical</a>
+                    <a href="vot19.html">Romance</a>
+                    <a href="vot019.html">Terror</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn">DOCUMENTÁRIOS</button>
+                <div class="dropdown-content">
+                    <a href="vot20.html">Científico</a>
+                    <a href="vot21.html">Curiosidades</a>
+                    <a href="vot22.html">Crimes</a>
+                    <a href="vot23.html">Histórico</a>
+                    <a href="vot24.html">Natureza</a>
+                    <a href="vot25.html">Paranormal</a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const slides = document.querySelector('.slides');
+            const slideElements = document.querySelectorAll('.slide');
+            const nextBtn = document.querySelector('.next');
+            const prevBtn = document.querySelector('.prev');
+            let index = 0;
+
+            function showSlide(i) {
+                index = (i + slideElements.length) % slideElements.length;
+                slides.style.transform = `translateX(-${index * 100}%)`;
+            }
+
+            nextBtn.addEventListener('click', () => showSlide(index + 1));
+            prevBtn.addEventListener('click', () => showSlide(index - 1));
+            setInterval(() => showSlide(index + 1), 5000);
+
+            window.addEventListener('load', () => showSlide(index));
+        </script>
+    </main>
+
+    <footer>
+        <div class="footer-icons">
+            <img src="Imagens/icons8-instagram-96.png" alt="Instagram">
+            <img src="Imagens/icons8-bluesky-96.png" alt="Bluesky">
+            <img src="Imagens/icons8-facebook-96.png" alt="Facebook">
+            <img src="Imagens/icons8-twitter-96.png" alt="Twitter">
+        </div>
+        <p>© 2025 NerdFlix. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
